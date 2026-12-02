@@ -2,7 +2,8 @@ import styled from 'styled-components';
 import { Header } from '../Header/Header';
 import { Podval } from '../Podval/Podval';
 import { Product } from '../Product/Product';
-
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 const ProductUslugComponent = ({ className }) => {
 	const mass = [
 		{
@@ -134,16 +135,27 @@ const ProductUslugComponent = ({ className }) => {
 			href: '/Delivery',
 		},
 	];
+	const location = useLocation();
 
+	useEffect(() => {
+		if (location.hash) {
+			const element = document.querySelector(location.hash);
+
+			element?.scrollIntoView({
+				behavior: 'smooth',
+				block: 'start',
+			});
+		}
+	}, [location]); // эфект который скроолит до нужного блока
 	return (
 		<div>
 			<Header />
 			<div className={className}>
-				<div className="product_text">
+				<div id="product" className="product_text">
 					<h3>Наша продукция</h3>
 				</div>
 				<Product mass={mass} />
-				<div className="uslug_text">
+				<div id="uslugi" className="uslug_text">
 					<h3>Услуги</h3>
 				</div>
 				<Product mass={massUslug} />
@@ -160,9 +172,9 @@ export const ProductUslug = styled(ProductUslugComponent)`
 		text-align: center;
 		margin-bottom: 30px;
 	}
-
 	.product_text h3,
 	.uslug_text h3 {
+		scroll-margin-top: 100px;
 		font-family: 'Roboto Slab';
 		font-style: normal;
 		font-weight: 700;

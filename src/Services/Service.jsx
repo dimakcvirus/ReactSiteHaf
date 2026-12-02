@@ -1,6 +1,10 @@
 import styled from 'styled-components';
-
+import { useNavigate } from 'react-router-dom';
 const ServiceContainer = ({ className, mass }) => {
+	const navigate = useNavigate();
+	const toLink = () => {
+		navigate('/ProductUslug#uslugi'); // переход на страницу и сразу скрол на нужную секцию
+	};
 	return (
 		<div className={className}>
 			{mass.map((pvh) => (
@@ -24,7 +28,9 @@ const ServiceContainer = ({ className, mass }) => {
 					</div>
 				</div>
 			))}
-			<button className="all_services">Все услуги</button>
+			<button onClick={toLink} className="all_services">
+				Все услуги
+			</button>
 		</div>
 	);
 };

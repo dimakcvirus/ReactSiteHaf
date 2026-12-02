@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 const ProductsContainer = ({ className }) => {
 	const navigate = useNavigate();
 	const toLink = () => {
-		navigate('/ProductUslug');
+		navigate('/ProductUslug#product'); // переход на страницу и скролл на нужную секуцию
 	};
 	const mass = [
 		{
