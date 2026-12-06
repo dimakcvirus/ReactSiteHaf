@@ -48,9 +48,7 @@ const ProductsContainer = ({ className }) => {
 	];
 	return (
 		<div className={className}>
-			<div className="product_text">
-				<h3>Наша продукция</h3>
-			</div>
+			<div className="product_text">{/* <h3>Наша продукция</h3> */}</div>
 			<Product mass={mass} />
 			<div className="product_button">
 				<button onClick={toLink} className="all_products">
@@ -62,9 +60,6 @@ const ProductsContainer = ({ className }) => {
 };
 
 export const Products = styled(ProductsContainer)`
-	padding: 40px 0;
-	margin: 0;
-
 	.product_text {
 		text-align: center;
 		margin-bottom: 30px;

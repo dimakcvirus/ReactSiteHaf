@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Hafner — концепт главной страницы</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+		<style>
+			@font-face {
+				font-family: Montserrat;
+				src: url('./fonts/Montserrat-Regular.ttf') format('truetype');
+				font-weight: 400;
+				font-display: swap;
+			}
+			@font-face {
+				font-family: Montserrat;
+				src: url('./fonts/Montserrat-SemiBold.ttf') format('truetype');
+				font-weight: 600;
+				font-display: swap;
+			}
+			@font-face {
+				font-family: Montserrat;
+				src: url('./fonts/Montserrat-Bold.ttf') format('truetype');
+				font-weight: 700;
+				font-display: swap;
+			}
+			:root {
+				--ink: #0f0f0f;
+				--navy: #151c32;
+				--paper: #fff;
+				--mist: #f3f4f5;
+				--line: #e2e4e8;
+				--copy: #4a4e57;
+				--content: 1200px;
+			}
+			* { box-sizing: border-box; }
+			html { scroll-behavior: smooth; }
+			body {
+				margin: 0;
+				color: var(--ink);
+				background: var(--paper);
+				font-family: 'Open Sans', Arial, sans-serif;
+				-webkit-font-smoothing: antialiased;
+			}
+			a { color: inherit; text-decoration: none; }
+			img { display: block; max-width: 100%; }
+			.container { width: min(var(--content), calc(100% - 48px)); margin: 0 auto; }
+			.utility-bar { background: var(--navy); color: #fff; font-size: 12px; }
+			.utility-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+			.utility-inner span + span { margin-left: 24px; }
+			.site-header { position: relative; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
+			.header-inner { min-height: 88px; display: flex; align-items: center; gap: 36px; }
+			.brand { position: relative; flex: 0 0 210px; height: 56px; overflow: hidden; }
+			.brand img { position: absolute; width: 210px; height: 105px; top: -25px; left: 0; }
+			.main-nav { display: flex; align-items: center; justify-content: center; gap: clamp(18px, 2.5vw, 36px); margin-left: auto; font: 600 13px Montserrat, Arial, sans-serif; }
+			.main-nav a { white-space: nowrap; }
+			.header-contact { display: flex; align-items: center; gap: 18px; }
+			.phone { font: 600 16px Montserrat, Arial, sans-serif; white-space: nowrap; }
+			.button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 22px; border: 1px solid var(--navy); background: var(--navy); color: #fff; border-radius: 4px; font: 600 13px Montserrat, Arial, sans-serif; transition: background .2s, color .2s; }
+			.button:hover { background: #fff; color: var(--navy); }
+			.button-light { background: #fff; color: var(--navy); }
+			.button-light:hover { background: var(--mist); }
+			.hero { min-height: 510px; position: relative; display: flex; align-items: center; background: var(--navy) url('./hero-main.png') center / cover no-repeat; color: #fff; }
+			.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,28,50,.94) 0%, rgba(21,28,50,.82) 33%, rgba(21,28,50,.2) 68%, rgba(21,28,50,0) 100%); }
+			.hero-content { position: relative; max-width: 570px; padding: 68px 0 76px; }
+			.eyebrow { margin: 0 0 18px; color: rgba(255,255,255,.78); font: 600 12px Montserrat, Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+			h1, h2, h3 { margin: 0; font-family: Montserrat, Arial, sans-serif; }
+			h1 { max-width: 570px; font-size: clamp(38px, 5vw, 56px); line-height: 1.1; letter-spacing: -.035em; font-weight: 700; }
+			.hero-copy { max-width: 460px; margin: 22px 0 28px; color: rgba(255,255,255,.88); font-size: 17px; line-height: 1.65; }
+			.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+			.hero-note { margin: 18px 0 0; color: rgba(255,255,255,.68); font-size: 12px; }
+			.trust { border-bottom: 1px solid var(--line); background: #fff; }
+			.trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+			.trust-item { min-height: 88px; display: flex; align-items: center; gap: 16px; padding: 18px 26px; font: 600 13px Montserrat, Arial, sans-serif; }
+			.trust-item + .trust-item { border-left: 1px solid var(--line); }
+			.trust-mark { width: 34px; height: 34px; display: grid; place-items: center; color: var(--navy); font-size: 18px; }
+			.section { padding: 88px 0; }
+			.section-soft { background: #f7f8f9; }
+			.section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+			.section-kicker { margin: 0 0 8px; color: #6a6e77; font: 600 11px Montserrat, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+			h2 { color: var(--navy); font-size: clamp(30px, 3.4vw, 40px); line-height: 1.18; letter-spacing: -.03em; }
+			.section-link { color: var(--navy); font: 600 13px Montserrat, Arial, sans-serif; white-space: nowrap; border-bottom: 1px solid #8790a3; padding-bottom: 5px; }
+			.products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+			.product-card { overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 5px; transition: transform .2s, box-shadow .2s; }
+			.product-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(21,28,50,.09); }
+			.product-photo { aspect-ratio: 1.24 / 1; background: #f1f2f3; display: grid; place-items: center; padding: 12px; }
+			.product-photo img { width: 100%; height: 100%; object-fit: contain; }
+			.product-title { min-height: 66px; padding: 20px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--navy); font: 600 15px Montserrat, Arial, sans-serif; }
+			.arrow { font-size: 21px; line-height: 1; }
+			.more-row { margin-top: 30px; text-align: center; }
+			.services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+			.service-card { overflow: hidden; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 5px; }
+			.service-photo { aspect-ratio: 1.5 / 1; display: grid; place-items: center; background: #f1f2f3; padding: 8px; }
+			.service-photo img { width: 100%; height: 100%; object-fit: contain; }
+			.service-info { min-height: 108px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+			.service-info h3 { color: var(--navy); font-size: 15px; line-height: 1.35; }
+			.service-link { margin-top: auto; color: #5b6272; font-size: 12px; }
+			.advantages { position: relative; isolation: isolate; overflow: hidden; padding: 58px 0; background-color: var(--navy); background-image: linear-gradient(rgba(21,28,50,.58), rgba(21,28,50,.58)), url('/Parallax/advantages-parallax-background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; color: #fff; }
+			.advantages-head { max-width: 640px; margin-bottom: 30px; }
+			.advantages h2 { color: #fff; font-size: 31px; }
+			.advantages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+			.advantage { border-top: 1px solid rgba(255,255,255,.25); padding-top: 17px; }
+			.advantage strong { display: block; margin-bottom: 7px; font: 600 15px Montserrat, Arial, sans-serif; }
+			.advantage span { color: rgba(255,255,255,.74); font-size: 13px; }
+			.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+			.gallery-photo { aspect-ratio: 1.35 / 1; overflow: hidden; background: var(--mist); }
+			.gallery-photo img { width: 100%; height: 100%; object-fit: cover; }
+			.contacts { position: relative; isolation: isolate; overflow: hidden; padding: 78px 0; background-image: linear-gradient(rgba(21,28,50,.62), rgba(21,28,50,.62)), url('/Addres/contacts-section-background.jpg'); background-color: var(--navy); background-size: cover; background-position: center; background-attachment: fixed; }
+			.contacts-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: stretch; }
+			.contact-card { padding: 34px; background: rgba(255,255,255,.97); color: var(--navy); border-radius: 5px; }
+			.contact-card h2 { color: var(--navy); font-size: 30px; }
+			.contact-card p { margin: 22px 0 0; color: var(--copy); font-size: 14px; line-height: 1.7; }
+			.contact-card a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+			.contact-card a.button-light { background: var(--navy); color: #fff; text-decoration: none; }
+			.map-panel { min-height: 300px; padding: 28px; position: relative; overflow: hidden; display: flex; align-items: end; background: #e7ebed; border-radius: 5px; }
+			.map-panel::before, .map-panel::after { content: ''; position: absolute; background: rgba(255,255,255,.78); transform: rotate(-24deg); }
+			.map-panel::before { width: 130%; height: 28px; top: 32%; left: -12%; }
+			.map-panel::after { width: 125%; height: 18px; top: 67%; left: -9%; transform: rotate(20deg); }
+			.map-label { position: relative; z-index: 1; max-width: 250px; padding: 15px 18px; background: #fff; color: var(--navy); border-radius: 4px; box-shadow: 0 6px 18px rgba(21,28,50,.1); font: 600 13px Montserrat, Arial, sans-serif; }
+			.site-footer { padding: 34px 0; background: #0f1423; color: #fff; }
+			.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+			.footer-brand { position: relative; flex: 0 0 190px; height: 50px; overflow: hidden; filter: brightness(0) invert(1); }
+			.footer-brand img { position: absolute; width: 190px; height: 95px; top: -23px; left: 0; }
+			.footer-nav { display: flex; flex-wrap: wrap; gap: 20px; color: rgba(255,255,255,.8); font-size: 13px; }
+			.footer-contact { color: rgba(255,255,255,.82); font-size: 13px; line-height: 1.8; text-align: right; }
+			.mobile-menu { display: none; }
+			@media (max-width: 980px) {
+				.header-inner { gap: 20px; }
+				.brand { flex-basis: 175px; }
+				.brand img { width: 175px; height: 88px; top: -20px; }
+				.main-nav { gap: 14px; font-size: 11px; }
+				.phone { font-size: 14px; }
+				.header-contact .button { padding: 0 14px; }
+				.products-grid, .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+			}
+			@media (max-width: 680px) {
+				.container { width: min(var(--content), calc(100% - 32px)); }
+				.utility-inner { min-height: 32px; justify-content: center; text-align: center; }
+				.utility-inner span:last-child { display: none; }
+				.header-inner { min-height: 70px; justify-content: space-between; gap: 12px; }
+				.brand { flex-basis: 160px; height: 48px; }
+				.brand img { width: 160px; height: 80px; top: -18px; }
+				.main-nav { display: none; }
+				.header-contact { gap: 10px; }
+				.header-contact .phone { font-size: 0; }
+				.header-contact .phone::after { content: 'Позвонить'; font-size: 12px; }
+				.header-contact .button { min-height: 42px; padding: 0 12px; font-size: 11px; }
+				.hero { min-height: 490px; background-position: 58% center; }
+				.hero::before { background: linear-gradient(90deg, rgba(21,28,50,.94), rgba(21,28,50,.72) 70%, rgba(21,28,50,.35)); }
+				.hero-content { padding: 54px 0; }
+				h1 { font-size: 38px; }
+				.hero-copy { font-size: 15px; }
+				.trust-grid { grid-template-columns: 1fr; padding: 8px 0; }
+				.trust-item { min-height: 57px; padding: 10px 4px; }
+				.trust-item + .trust-item { border-left: 0; border-top: 1px solid var(--line); }
+				.section { padding: 58px 0; }
+				.section-head { align-items: start; flex-direction: column; margin-bottom: 22px; }
+				.products-grid, .services-grid { grid-template-columns: 1fr; gap: 14px; }
+				.product-photo { aspect-ratio: 1.4 / 1; }
+				.service-photo { aspect-ratio: 1.6 / 1; }
+				.product-title { min-height: 58px; padding: 16px; }
+				.advantages { padding: 48px 0; }
+				.advantages, .contacts { background-attachment: scroll; }
+				.advantages-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
+				.advantages h2 { font-size: 27px; }
+				.gallery-grid { grid-template-columns: 1fr; gap: 12px; }
+				.gallery-photo { aspect-ratio: 1.5 / 1; }
+				.contacts-layout { grid-template-columns: 1fr; }
+				.contact-card { padding: 26px; }
+				.map-panel { min-height: 220px; }
+				.footer-inner { align-items: flex-start; flex-direction: column; }
+				.footer-contact { text-align: left; }
+			}
+		</style>
+	</head>
+	<body>
+		<div class="utility-bar">
+			<div class="container utility-inner">
+				<span>Окна и оконные системы в Белгороде</span>
+				<span>Работаем ежедневно · Гарантия до 7 лет</span>
+			</div>
+		</div>
+		<header class="site-header">
+			<div class="container header-inner">
+				<a class="brand" href="#top" aria-label="Hafner — на главную"><img src="./hafner-horizontal.svg" alt="Hafner — оконные системы" /></a>
+				<nav class="main-nav" aria-label="Основная навигация">
+					<a href="#products">Продукция</a><a href="#services">Услуги</a><a href="#advantages">Преимущества</a><a href="#works">Работы</a><a href="#contacts">Контакты</a>
+				</nav>
+				<div class="header-contact"><a class="phone" href="tel:+74722505533">+7 (4722) 50-55-33</a><a class="button" href="#contacts">Бесплатный замер</a></div>
+			</div>
+		</header>
+		<main id="top">
+			<section class="hero" aria-labelledby="hero-title">
+				<div class="container"><div class="hero-content">
+					<p class="eyebrow">Производство · доставка · монтаж</p>
+					<h1 id="hero-title">Окна для дома, где ценят комфорт</h1>
+					<p class="hero-copy">Подберём оконную систему под ваш дом, изготовим по размеру и аккуратно установим.</p>
+					<div class="hero-actions"><a class="button button-light" href="#products">Выбрать продукцию</a><a class="button" href="#contacts">Заказать бесплатный замер</a></div>
+					<p class="hero-note">Изготовление окон на заказ</p>
+				</div></div>
+			</section>
+			<section class="trust" aria-label="Ключевые преимущества"><div class="container trust-grid">
+				<div class="trust-item"><span class="trust-mark">01</span><span>Собственное производство</span></div>
+				<div class="trust-item"><span class="trust-mark">02</span><span>Монтаж по ГОСТу</span></div>
+				<div class="trust-item"><span class="trust-mark">03</span><span>Гарантия до 7 лет</span></div>
+			</div></section>
+			<section class="section" id="products"><div class="container">
+				<div class="section-head"><div><p class="section-kicker">Подберите решение</p><h2>Продукция</h2></div><a class="section-link" href="/ProductUslug#product">Вся продукция&nbsp; →</a></div>
+				<div class="products-grid">
+					<a class="product-card" href="/PvcWindows"><div class="product-photo"><img src="/Product/пластиковые-окна.jpg" alt="Пластиковые окна" /></div><div class="product-title">Пластиковые окна <span class="arrow">→</span></div></a>
+					<a class="product-card" href="/AluminumWindows"><div class="product-photo"><img src="/Product/люминевое.jpg" alt="Алюминиевые окна" /></div><div class="product-title">Алюминиевые окна <span class="arrow">→</span></div></a>
+					<a class="product-card" href="/BalconiesLoggias"><div class="product-photo"><img src="/Product/лоджия.jpg" alt="Балконы и лоджии" /></div><div class="product-title">Балконы и лоджии <span class="arrow">→</span></div></a>
+					<a class="product-card" href="/NonStandartWindows"><div class="product-photo"><img src="/Product/нестандартное.jpg" alt="Нестандартные окна" /></div><div class="product-title">Нестандартные окна <span class="arrow">→</span></div></a>
+					<a class="product-card" href="/PvcPartitions"><div class="product-photo"><img src="/Product/перегородки-пвх.jpg" alt="Перегородки из ПВХ" /></div><div class="product-title">Перегородки из ПВХ <span class="arrow">→</span></div></a>
+					<a class="product-card" href="/PlasticDoors"><div class="product-photo"><img src="/Product/пластиковые-двери.jpg" alt="Пластиковые двери" /></div><div class="product-title">Пластиковые двери <span class="arrow">→</span></div></a>
+				</div>
+			</div></section>
+			<section class="section section-soft" id="services"><div class="container">
+				<div class="section-head"><div><p class="section-kicker">От замера до установки</p><h2>Услуги</h2></div><a class="section-link" href="/ProductUslug#uslugi">Все услуги&nbsp; →</a></div>
+				<div class="services-grid">
+					<article class="service-card"><div class="service-photo"><img src="/Services/Бесплатный_замер_окон.jpg" alt="Бесплатный замер окон" /></div><div class="service-info"><h3>Бесплатный замер окон</h3><span class="service-link">Узнать подробнее&nbsp; →</span></div></article>
+					<article class="service-card"><div class="service-photo"><img src="/Services/Остеклене_балконов_и_лоджий.jpg" alt="Остекление балконов и лоджий" /></div><div class="service-info"><h3>Остекление балконов и лоджий</h3><span class="service-link">Узнать подробнее&nbsp; →</span></div></article>
+					<article class="service-card"><div class="service-photo"><img src="/Services/Изготовление_окон_на_заказ.jpg" alt="Изготовление окон на заказ" /></div><div class="service-info"><h3>Изготовление окон на заказ</h3><span class="service-link">Узнать подробнее&nbsp; →</span></div></article>
+					<article class="service-card"><div class="service-photo"><img src="/Services/Моннтаж_по_ГОСТУ.jpeg" alt="Монтаж по ГОСТу" /></div><div class="service-info"><h3>Монтаж по ГОСТу</h3><span class="service-link">Узнать подробнее&nbsp; →</span></div></article>
+					<article class="service-card"><div class="service-photo"><img src="/Services/Отделка_откосов.jpg" alt="Отделка откосов" /></div><div class="service-info"><h3>Отделка откосов</h3><span class="service-link">Узнать подробнее&nbsp; →</span></div></article>
+					<article class="service-card"><div class="service-photo"><img src="/Services/Заммена_и_установка_фурнитуры.png" alt="Замена и установка фурнитуры" /></div><div class="service-info"><h3>Замена и установка фурнитуры</h3><span class="service-link">Узнать подробнее&nbsp; →</span></div></article>
+				</div>
+			</div></section>
+			<section class="advantages" id="advantages"><div class="container">
+				<div class="advantages-head"><p class="section-kicker">Почему выбирают Hafner</p><h2>Комфорт начинается с правильного окна</h2></div>
+				<div class="advantages-grid"><div class="advantage"><strong>От 3 дней</strong><span>от замера до монтажа</span></div><div class="advantage"><strong>7 дней в неделю</strong><span>работаем без выходных</span></div><div class="advantage"><strong>До 7 лет</strong><span>гарантия на изделия</span></div><div class="advantage"><strong>Рассрочка</strong><span>удобная оплата заказа</span></div></div>
+			</div></section>
+			<section class="section" id="works"><div class="container">
+				<div class="section-head"><div><p class="section-kicker">Результаты нашей работы</p><h2>Установленные объекты</h2></div><a class="section-link" href="/company">О компании&nbsp; →</a></div>
+				<div class="gallery-grid"><div class="gallery-photo"><img src="/Gallery/4.jpg" alt="Установленное окно Hafner" /></div><div class="gallery-photo"><img src="/Gallery/8.jpg" alt="Пример остекления" /></div><div class="gallery-photo"><img src="/Gallery/dsc_1538.jpg" alt="Работа компании Hafner" /></div></div>
+			</div></section>
+			<section class="contacts" id="contacts"><div class="container contacts-layout">
+				<div class="contact-card"><p class="section-kicker">Мы на связи</p><h2>Закажите бесплатный замер</h2><p>Позвоните нам или напишите — поможем выбрать решение и ответим на вопросы.</p><p><strong>+7 (4722) 50-55-33</strong><br /><a href="mailto:mailbox@tdhafner.ru">mailbox@tdhafner.ru</a></p><p>Белгород, проспект Славы, 20<br />Дубовое, улица Шоссейная, 2</p><a class="button button-light" href="tel:+74722505533">Позвонить</a></div>
+				<div class="map-panel" role="img" aria-label="Два офиса в Белгороде и Дубовом"><div class="map-label">Два офиса в Белгороде и Дубовом<br /><span style="font: 400 12px 'Open Sans',Arial,sans-serif">Откройте карту на странице контактов</span></div></div>
+			</div></section>
+		</main>
+		<footer class="site-footer"><div class="container footer-inner">
+			<a class="footer-brand" href="#top" aria-label="Hafner — наверх"><img src="./hafner-horizontal.svg" alt="Hafner — оконные системы" /></a>
+			<nav class="footer-nav" aria-label="Навигация в подвале"><a href="#products">Продукция</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></nav>
+			<div class="footer-contact">+7 (4722) 50-55-33<br />mailbox@tdhafner.ru<br />© Hafner</div>
+		</div></footer>
+	</body>
+</html>

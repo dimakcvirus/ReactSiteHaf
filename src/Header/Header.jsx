@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import logo from '../../public/logo.png';
+import logoo from '../assets/hafner-horizontal.svg';
 import vk from '../../public/vk.png';
 import ok from '../../public/ok.svg';
 import calculate from '../../public/calculate.png';
@@ -11,65 +12,48 @@ export const Header = () => {
 	return (
 		<HeaderWrapper>
 			{/* верхняя часть */}
-			<div className="container">
-				{/* top */}
-				<div className="header__top">
-					<div className="header__social">
-						<img src={vk} className="icon icon--social icon--invert" />
-						<img src={ok} className="icon icon--social" />
-					</div>
-				</div>
 
-				{/* main */}
-				<div className="header__main">
-					<Link to="/">
-						<img src={logo} className="header__logo" />
-					</Link>
-					<div className="header__actions">
-						<div className="header__phone">+7 (4722) 50-55-33</div>
-
-						<div className="header__action">
-							<img src={calculate} className="icon icon--large" />
-							<span>Рассчитать стоимость</span>
-						</div>
-
-						<div className="header__action">
-							<img src={measuring} className="icon icon--large" />
-							<span>Бесплатный замер</span>
-						</div>
-					</div>
+			<div className="utility-bar">
+				<div className="container utility-inner">
+					<span>Окна и оконные системы в Белгороде</span>
+					<span>Работаем ежедневно гарантия до 7 лет </span>
 				</div>
 			</div>
-
-			{/* красная линия на всю ширину */}
-			<div className="header__nav-line"></div>
-
-			{/* навигация внутри отдельного контейнера */}
-			<div className="container">
-				<nav className="header__nav-list">
-					<Link to="/company" className="no-style-link">
-						<span className="header__nav-item">О компании</span>
+			<div className="site-header">
+				<div className="container header-inner">
+					<a className="brand"></a>
+					<Link to="/">
+						<img src={logoo} className="header__logo" />
 					</Link>
-					<Link to="/ProductUslug" className="no-style-link">
-						<span className="header__nav-item">Продукция и услуги</span>
-					</Link>
+					<nav className="main-nav">
+						<Link to="/company" className="no-style-link">
+							<span className="header__nav-item">О компании</span>
+						</Link>
+						<Link to="/ProductUslug" className="no-style-link">
+							<span className="header__nav-item">Продукция и услуги</span>
+						</Link>
 
-					{/* <Link to="/ForPartners" className="no-style-link">
+						{/* <Link to="/ForPartners" className="no-style-link">
 						<span className="header__nav-item">Для партнеров</span>
 					</Link> */}
-					<Link to="/ForDealers" className="no-style-link">
-						<span className="header__nav-item">Для дилеров</span>
-					</Link>
-					{/* <Link to="" className="no-style-link">
+						<Link to="/ForDealers" className="no-style-link">
+							<span className="header__nav-item">Для дилеров</span>
+						</Link>
+						{/* <Link to="" className="no-style-link">
 						<span className="header__nav-item">Акции</span>
 					</Link>
 					<Link to="" className="no-style-link">
 						<span className="header__nav-item">Партнеры</span>
 					</Link> */}
-					<Link to="" className="no-style-link">
-						<span className="header__nav-item">Контакты</span>
-					</Link>
-				</nav>
+						<Link to="" className="no-style-link">
+							<span className="header__nav-item">Контакты</span>
+						</Link>
+					</nav>
+					<div className="header-contact">
+						<a className="phone"> +7 (4722) 50-55-33</a>
+						<a className="button">Бесплатный замер</a>
+					</div>
+				</div>
 			</div>
 		</HeaderWrapper>
 	);
@@ -78,6 +62,72 @@ export const Header = () => {
 export const HeaderWrapper = styled.header`
 	background: #29293a;
 	color: #fff;
+	--navy: #151c32;
+	--content: 1200px;
+	.utility-bar {
+		background: #151c32;
+		color: #fff;
+		font-size: 12px;
+	}
+	.utility-inner {
+		min-height: 34px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+	}
+	.header-inner {
+		min-height: 88px;
+		display: flex;
+		align-items: center;
+		gap: 36px;
+	}
+	.main-nav {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: clamp(18px, 2.5vw, 36px);
+		margin-left: auto;
+		color: black;
+		font:
+			600 13px Montserrat,
+			Arial,
+			sans-serif;
+	}
+	.header-contact {
+		display: flex;
+		align-items: center;
+		gap: 18px;
+		color: black;
+	}
+	.phone {
+		font:
+			600 16px Montserrat,
+			Arial,
+			sans-serif;
+		white-space: nowrap;
+	}
+	.button {
+		display: inline-flex;
+		min-height: 48px;
+		align-items: center;
+		justify-content: center;
+		padding: 0 22px;
+		border: 1px solid var(--navy);
+		background: var(--navy);
+		color: #fff;
+		border-radius: 4px;
+		font:
+			600 13px Montserrat,
+			Arial,
+			sans-serif;
+		transition:
+			background 0.2s,
+			color 0.2s;
+	}
+	.site-header {
+		background: #fff;
+	}
 
 	.no-style-link {
 		text-decoration: none;
@@ -85,35 +135,11 @@ export const HeaderWrapper = styled.header`
 	}
 	/* контейнер */
 	.container {
-		max-width: 1170px;
-		margin: 0 auto;
-		padding: 0 20px; /* отступы слева/справа */
-	}
-
-	.icon {
-		width: 30px;
-		height: 30px;
-	}
-
-	.icon--large {
-		width: 50px;
-		height: 50px;
-	}
-
-	.icon--invert {
-		filter: brightness(0) invert(1);
-	}
-
-	/* top */
-	.header__top {
-		display: flex;
-		justify-content: flex-end;
-		padding: 12px 0;
-	}
-
-	.header__social {
-		display: flex;
-		gap: 10px;
+		width: min(var(--content), calc(100% - 48px));
+		margin-inline: auto;
+		/* max-width: 1170px; */
+		/* margin: 0 auto;
+		padding: 0 20px; отступы слева/справа */
 	}
 
 	/* main */
@@ -124,21 +150,8 @@ export const HeaderWrapper = styled.header`
 	}
 
 	.header__logo {
-		width: 192px;
+		width: 210px;
 		height: auto;
-	}
-
-	.header__actions {
-		display: flex;
-		align-items: center;
-		gap: 40px;
-		margin-left: auto;
-	}
-
-	.header__phone {
-		font-size: 28px;
-		font-weight: 500;
-		margin-right: 40px; /* сдвигаем левее остальных */
 	}
 
 	.header__action {
@@ -148,27 +161,6 @@ export const HeaderWrapper = styled.header`
 		cursor: pointer;
 		font-size: 14px;
 		max-width: 140px;
-	}
-
-	/* красная линия */
-	.header__nav-line {
-		width: 100%;
-		height: 3px;
-		background-color: red;
-	}
-
-	/* навигация */
-	.header__nav-list {
-		display: flex;
-		justify-content: space-between;
-		padding: 12px 0;
-		font-size: 16px;
-		text-transform: uppercase;
-	}
-
-	.header__nav-item {
-		cursor: pointer;
-		white-space: nowrap;
 	}
 
 	.header__nav-item:hover {
