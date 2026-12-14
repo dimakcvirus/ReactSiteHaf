@@ -76,29 +76,27 @@ const AdresContainer = ({ className }) => {
 				</motion.div>
 			</div>
 			<div className="group_container">
-				<div className="left">
-					<div className="group">
-						<div>
-							<h6>Адрес: г.Белгород пр-кт Славы 20</h6>
-						</div>
-						<div>
-							<h6>Телефон: +7 (4722) 50-55-50</h6>
-						</div>
-						<div>
-							<h6>Адрес: Дубовое, Шоссейная улица, 2</h6>
-						</div>
-						<div>
-							<h6>Телефон: +7 (4722) 50-55-33</h6>
-						</div>
-						<div>
-							<p>
-								Email:{' '}
-								<a href="mailto:mailbox@tdhafner.ru">
-									mailbox@tdhafner.ru
-								</a>
-							</p>
-						</div>
+				<div className="contact-card">
+					<p className="section-kicker">Мы на связи</p>
+					<h2>Закажи бесплатный замер</h2>
+					<p>
+						Позвоните нам или напишите — поможем выбрать решение и ответим на
+						вопросы.
+					</p>
+					<div>
+						<p>
+							Дубовое, улица Шоссейная, 2<br />
+							+7 (4722) 50-55-33
+						</p>
 					</div>
+					<div>
+						<p>
+							Белгород, проспект Славы, 20
+							<br />
+							+7 (4722) 50-55-50
+						</p>
+					</div>
+					<a className="">mailbox@tdhafner.ru</a>
 				</div>
 
 				<div className="map-container">
@@ -143,6 +141,12 @@ const AdresContainer = ({ className }) => {
 };
 
 export const Adres = styled(AdresContainer)`
+	--ink: #0f0f0f;
+	--navy: #151c32 --paper: #fff;
+	--mist: #f3f4f5;
+	--line: #e2e4e8;
+	--copy: #4a4e57;
+	--content: 1200px;
 	position: relative;
 	transform: translateZ(0);
 	height: 720px;
@@ -152,7 +156,9 @@ export const Adres = styled(AdresContainer)`
 	justify-content: center;
 	margin: 25px 0 0 0;
 	padding: 0;
-
+	.leaflet-control-attribution {
+		display: none !important;
+	}
 	.parallax-bg {
 		position: absolute;
 		top: 0;
@@ -185,30 +191,37 @@ export const Adres = styled(AdresContainer)`
 		margin: 0 auto;
 		z-index: 1;
 		position: relative;
+		gap: 28px;
 	}
 
-	.left {
-		background-color: rgba(41, 41, 58, 0.9);
-		width: 455px;
-		padding: 20px;
-		color: white;
-		display: flex;
-		justify-content: center;
+	.contact-card {
+		padding: 34px;
+		background: rgba(255, 255, 255, 0.97);
+		color: var(--navy);
+		border-radius: 5px;
 	}
-
-	.group {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: flex-start;
-		gap: 20px;
+	.contact-card p {
+		margin: 22px 0 0;
+		color: var(--copy);
+		font-size: 14px;
+		line-height: 1.7;
+	}
+	.contact-card h2 {
+		color: var(--navy);
+		font-size: 30px;
+	}
+	.contact-card a {
+		display: inline-block;
+		margin-top: 30px;
+		color: var(--navy);
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	h6 {
 		font-family: 'PT Sans Narrow', sans-serif;
 		font-weight: 400;
 		font-size: 25px;
-		color: #fff;
 		letter-spacing: 1px;
 	}
 

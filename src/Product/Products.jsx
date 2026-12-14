@@ -50,11 +50,11 @@ const ProductsContainer = ({ className }) => {
 		<div className={className}>
 			<div className="product_text">{/* <h3>Наша продукция</h3> */}</div>
 			<Product mass={mass} />
-			<div className="product_button">
+			{/* <div className="product_button">
 				<button onClick={toLink} className="all_products">
 					Все продукты
 				</button>
-			</div>
+			</div> */}
 		</div>
 	);
 };

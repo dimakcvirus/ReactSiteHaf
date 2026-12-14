@@ -15,35 +15,42 @@ const ServiceContainer = ({ className, mass }) => {
 						</div>
 					</div>
 					<div>
-						<div className="test">
-							<div>
-								<h6>{pvh.text}</h6>
-							</div>
-							<div className="details">
-								<a>
-									<span>ПОДРОБНЕЕ</span>
-								</a>
-							</div>
+						<div className="service-info">
+							<h3>{pvh.text}</h3>
+							<a className="service-link">
+								<span>Узнать подробнее →</span>
+							</a>
 						</div>
 					</div>
 				</div>
 			))}
-			<button onClick={toLink} className="all_services">
+			{/* <button onClick={toLink} className="all_services">
 				Все услуги
-			</button>
+			</button> */}
 		</div>
 	);
 };
 
 export const Service = styled(ServiceContainer)`
+	--ink: #0f0f0f;
+	--navy: #151c32;
+	--paper: #fff;
+	--mist: #f3f4f5;
+	--line: #e2e4e8;
+	--copy: #4a4e57;
+	--content: 1200px;
+
 	margin: 0 auto;
 	display: flex;
 	flex-wrap: wrap;
-	width: 1170px;
+	width: 1200px;
 	gap: 20px;
 
 	.cont {
 		width: 360px;
+		border: 1px solid var(--line);
+		border-radius: 5px;
+		background: white;
 	}
 	.test {
 		background-color: #fff;
@@ -52,8 +59,24 @@ export const Service = styled(ServiceContainer)`
 		font-size: 28px;
 		padding: 20px;
 	}
-	.test h6 {
+	.service-info {
+		min-height: 108px;
+		padding: 18px 20px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+	.test h3 {
 		margin: 0;
+		color: var(--navy);
+		font-size: 15px;
+		line-height: 1.35;
+	}
+	.service-link {
+		margin-top: auto;
+		color: #5b6272;
+		font-size: 12px;
+		text-decoration: none;
 	}
 	img {
 		display: block;
@@ -74,7 +97,7 @@ export const Service = styled(ServiceContainer)`
 		border-color: #0c54a0;
 	}
 
-	.test span {
+	/* .test span {
 		font-family: 'PT Sans Narrow';
 		font-style: normal;
 		font-weight: 700;
@@ -82,7 +105,7 @@ export const Service = styled(ServiceContainer)`
 		font-size: 26px;
 		letter-spacing: 4px;
 		color: #0c54a0;
-	}
+	} */
 	.details {
 		margin: 10px 0 0 0;
 		transition: background-color 0.3s ease;

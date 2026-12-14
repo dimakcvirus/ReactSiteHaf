@@ -1,0 +1,187 @@
+/* Основной блок галереи */
+.gallery-section {
+	width: 100%;
+	padding: 30px 24px 40px;
+	background: #fff;
+	box-sizing: border-box;
+}
+
+/* Заголовок */
+.gallery-title {
+	text-align: center;
+	font-size: clamp(28px, 3vw, 46px);
+	font-weight: 700;
+	color: #17243b;
+	margin: 0 0 25px;
+}
+
+/* Слайдер */
+.gallery-swiper {
+	width: 100%;
+	max-width: 1100px;
+	height: clamp(300px, 40vw, 500px);
+	margin: 0 auto;
+	padding-bottom: 30px;
+	box-sizing: border-box;
+}
+
+/* Слайд */
+.gallery-swiper .swiper-slide {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+/* Фотография */
+.gallery-swiper .swiper-slide img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	cursor: zoom-in;
+}
+
+/* Стрелки переключения */
+.gallery-swiper .swiper-button-next,
+.gallery-swiper .swiper-button-prev {
+	color: #1683dc;
+	transition:
+		color 0.2s ease,
+		transform 0.2s ease;
+}
+
+.gallery-swiper .swiper-button-next:hover,
+.gallery-swiper .swiper-button-prev:hover {
+	color: #075da8;
+	transform: scale(1.15);
+}
+
+/* Размер стрелок */
+.gallery-swiper .swiper-button-next::after,
+.gallery-swiper .swiper-button-prev::after {
+	font-size: 30px;
+	font-weight: 600;
+}
+
+/* Точки пагинации */
+.gallery-swiper .swiper-pagination {
+	bottom: 0 !important;
+}
+
+.gallery-swiper .swiper-pagination-bullet {
+	width: 9px;
+	height: 9px;
+	background: #8794a5;
+	opacity: 0.5;
+	transition: all 0.2s ease;
+}
+
+.gallery-swiper .swiper-pagination-bullet-active {
+	background: #1683dc;
+	opacity: 1;
+	width: 22px;
+	border-radius: 6px;
+}
+
+/* Полноэкранный просмотр */
+.gallery-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	padding: 50px;
+	box-sizing: border-box;
+
+	background: rgba(0, 0, 0, 0.95);
+	cursor: zoom-out;
+
+	animation: galleryFadeIn 0.25s ease;
+}
+
+.gallery-lightbox img {
+	display: block;
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+	cursor: default;
+}
+
+/* Кнопка закрытия */
+.gallery-lightbox-close {
+	position: absolute;
+	top: 20px;
+	right: 30px;
+
+	border: none;
+	background: transparent;
+
+	color: #fff;
+	font-size: 46px;
+	line-height: 1;
+
+	cursor: pointer;
+	transition: transform 0.2s ease;
+}
+
+.gallery-lightbox-close:hover {
+	transform: scale(1.2);
+}
+
+/* Анимация появления */
+@keyframes galleryFadeIn {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+/* Планшеты и телефоны */
+@media (max-width: 768px) {
+	.gallery-section {
+		padding: 25px 12px 30px;
+	}
+
+	.gallery-title {
+		margin-bottom: 15px;
+	}
+
+	.gallery-swiper {
+		height: 380px;
+	}
+
+	.gallery-swiper .swiper-button-next::after,
+	.gallery-swiper .swiper-button-prev::after {
+		font-size: 23px;
+	}
+}
+
+/* Маленькие телефоны */
+@media (max-width: 480px) {
+	.gallery-swiper {
+		height: 300px;
+	}
+
+	.gallery-swiper .swiper-button-next,
+	.gallery-swiper .swiper-button-prev {
+		display: none;
+	}
+
+	.gallery-lightbox {
+		padding: 15px;
+	}
+
+	.gallery-lightbox-close {
+		top: 15px;
+		right: 18px;
+		font-size: 40px;
+	}
+}

@@ -36,8 +36,14 @@ const ServicesContainer = ({ className }) => {
 	];
 	return (
 		<div className={className}>
-			<div className="services_text">
-				<h3>НАШИ УСЛУГИ</h3>
+			<div className="container">
+				<div className="services_text">
+					<div>
+						<p className="kicker">От замера до установки</p>
+						<h2>Услуги</h2>
+					</div>
+					<a className="services-link"> Все услуги → </a>
+				</div>
 			</div>
 			<Service mass={mass} />
 		</div>
@@ -45,22 +51,52 @@ const ServicesContainer = ({ className }) => {
 };
 
 export const Services = styled(ServicesContainer)`
+	--ink: #0f0f0f;
+	--navy: #151c32;
+	--paper: #fff;
+	--mist: #f3f4f5;
+	--line: #e2e4e8;
+	--copy: #4a4e57;
+	--content: 1200px;
+	background: #f7f8f9;
 	padding: 40px 0;
-	margin: 0;
 
+	.container {
+		width: min(var(--content), calc(100% - 48px));
+		margin: 0 auto;
+	}
 	.services_text {
-		text-align: center;
-		margin-bottom: 30px;
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 24px;
+		margin-bottom: 32px;
+	}
+	h2 {
+		color: var(--navy);
+		font-size: clamp(30px, 3.4vw, 40px);
+		line-height: 1.18;
+		letter-spacing: -0.03em;
+	}
+	.kicker {
+		margin: 0 0 8px;
+		color: #6a6e77;
+		font:
+			600 11px Montserrat,
+			Arial,
+			sans-serif;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
 	}
 
-	.services_text h3 {
-		font-family: 'Roboto Slab';
-		font-style: normal;
-		font-weight: 700;
-		font-size: 48px;
-		line-height: 44px;
-		text-transform: uppercase;
-		color: #222938;
-		margin: 0;
+	.services-link {
+		color: var(--navy);
+		font:
+			600 13px Montserrat,
+			Arial,
+			sans-serif;
+		white-space: nowrap;
+		border-bottom: 1px solid #8790a3;
+		padding-bottom: 5px;
 	}
 `;

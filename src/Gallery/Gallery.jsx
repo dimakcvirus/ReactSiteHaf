@@ -1,82 +1,98 @@
+import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Zoom, EffectCoverflow } from 'swiper/modules';
+import { Navigation, Pagination } from 'swiper/modules';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import 'swiper/css/zoom';
+
+import './Gallery.css';
+
+const images = [
+	'4.jpg',
+	'8.jpg',
+	'dsc_1538.jpg',
+	'thumbs_11.jpg',
+	'thumbs_16.jpg',
+	'thumbs_23.jpg',
+	'thumbs_dsc_1580.jpg',
+	'dsc08350111111111.jpg',
+	'thumbs_dsc0846811111.jpg',
+	'thumbs_dsc08453111111.jpg',
+	'thumbs_dsc0834011111111.jpg',
+	'thumbs_dsc0847511111111111.jpg',
+];
 
 export const Gallery = () => {
+	const [selectedImage, setSelectedImage] = useState(null);
+
+	// Закрытие полноэкранного просмотра клавишей Escape
+	useEffect(() => {
+		const handleKeyDown = (event) => {
+			if (event.key === 'Escape') {
+				setSelectedImage(null);
+			}
+		};
+
+		window.addEventListener('keydown', handleKeyDown);
+
+		return () => {
+			window.removeEventListener('keydown', handleKeyDown);
+		};
+	}, []);
+
+	// Блокировка прокрутки страницы при открытом фото
+	useEffect(() => {
+		document.body.style.overflow = selectedImage ? 'hidden' : '';
+
+		return () => {
+			document.body.style.overflow = '';
+		};
+	}, [selectedImage]);
+
 	return (
-		<Swiper
-			modules={[Navigation, Pagination, Zoom, EffectCoverflow]}
-			navigation
-			pagination={{ clickable: true }}
-			zoom
-			spaceBetween={20}
-			slidesPerView={1}
-			style={{ width: '800px', height: '500px' }}
-		>
-			<SwiperSlide>
-				<div className="swiper-zoom-container">
-					<img src="../../public/Gallery/4.jpg" />
+		<section className="gallery-section">
+			<Swiper
+				modules={[Navigation, Pagination]}
+				navigation
+				pagination={{
+					clickable: true,
+				}}
+				slidesPerView={1}
+				spaceBetween={0}
+				speed={600}
+				loop={images.length > 1}
+				className="gallery-swiper"
+			>
+				{images.map((image) => (
+					<SwiperSlide key={image}>
+						<img
+							src={`/Gallery/${image}`}
+							alt="Выполненная работа Hafner"
+							loading="lazy"
+							onClick={() => setSelectedImage(image)}
+						/>
+					</SwiperSlide>
+				))}
+			</Swiper>
+
+			{selectedImage && (
+				<div className="gallery-lightbox" onClick={() => setSelectedImage(null)}>
+					<button
+						className="gallery-lightbox-close"
+						onClick={() => setSelectedImage(null)}
+						aria-label="Закрыть фотографию"
+					>
+						&times;
+					</button>
+
+					<img
+						src={`/Gallery/${selectedImage}`}
+						alt="Увеличенная фотография работы Hafner"
+						onClick={(event) => event.stopPropagation()}
+					/>
 				</div>
-			</SwiperSlide>
-			<SwiperSlide>
-				<div className="swiper-zoom-container">
-					<img src="../../public/Gallery/8.jpg" />
-				</div>
-			</SwiperSlide>
-			<SwiperSlide>
-				<div className="swiper-zoom-container">
-					<img src="../../public/Gallery/dsc_1538.jpg" />
-				</div>
-			</SwiperSlide>
-			<SwiperSlide>
-				<div className="swiper-zoom-container">
-					<img src="../../public/Gallery/thumbs_11.jpg" />
-				</div>
-			</SwiperSlide>
-			<SwiperSlide>
-				<div className="swiper-zoom-container">
-					<img src="../../public/Gallery/thumbs_16.jpg" />
-				</div>
-			</SwiperSlide>
-			<SwiperSlide>
-				<div className="swiper-zoom-container">
-					<img src="../../public/Gallery/thumbs_23.jpg" />
-				</div>
-			</SwiperSlide>
-			<SwiperSlide>
-				<div className="swiper-zoom-container">
-					<img src="../../public/Gallery/thumbs_dsc_1580.jpg" />
-				</div>
-			</SwiperSlide>
-			<SwiperSlide>
-				<div className="swiper-zoom-container">
-					<img src="../../public/Gallery/dsc08350111111111.jpg" />
-				</div>
-			</SwiperSlide>
-			<SwiperSlide>
-				<div className="swiper-zoom-container">
-					<img src="../../public/Gallery/thumbs_dsc0846811111.jpg" />
-				</div>
-			</SwiperSlide>
-			<SwiperSlide>
-				<div className="swiper-zoom-container">
-					<img src="../../public/Gallery/thumbs_dsc08453111111.jpg" />
-				</div>
-			</SwiperSlide>
-			<SwiperSlide>
-				<div className="swiper-zoom-container">
-					<img src="../../public/Gallery/thumbs_dsc0834011111111.jpg" />
-				</div>
-			</SwiperSlide>
-			<SwiperSlide>
-				<div className="swiper-zoom-container">
-					<img src="../../public/Gallery/thumbs_dsc0847511111111111.jpg" />
-				</div>
-			</SwiperSlide>
-		</Swiper>
+			)}
+		</section>
 	);
 };
